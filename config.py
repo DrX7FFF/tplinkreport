@@ -5,7 +5,7 @@ import re
 from datetime import datetime
 from dotenv import load_dotenv
 from tplinkrouterc6u import TplinkRouterProvider
-from espvault import EspVault
+from hardvault import HardVault
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -106,7 +106,7 @@ def main():
     load_dotenv(os.path.join(SCRIPT_DIR, '.env'))
     url = os.getenv('ROUTER_URL', 'http://192.168.1.1')
     out = os.path.expanduser(os.getenv('CONFIG_FILE', os.path.join(SCRIPT_DIR, 'router-config.md')))
-    client = TplinkRouterProvider.get_client_safe(url, EspVault().get_secret('router'), timeout=5)
+    client = TplinkRouterProvider.get_client_safe(url, HardVault().get_secret('router'), timeout=5)
 
     lines, empty = [f'# Configuration routeur ({url}) — {datetime.now():%Y-%m-%d %H:%M}'], []
     try:
